@@ -1,9 +1,54 @@
 # Attributions
 
-This repository vendors `SKILL.md` files from upstream. We do **not** modify
-the vendored content — we redistribute it verbatim under each upstream's
-original license. The MIT LICENSE in this repo covers only the `LICENSE`,
-`README.md`, and `ATTRIBUTIONS.md` files at the repo root.
+> ## ⚠️ DEPRECATED — 2026-06-30
+>
+> This curated 8-skill wrapper is **no longer the recommended install path**.
+> The FunPay wizard now installs each skill from its upstream source
+> directly, catching companion files we silently dropped on first vendor:
+>
+> | Upstream repo | Skill | Upstream files | Wrapper files |
+> |---|---|---:|---:|
+> | talkstream/ru-text | ru-text | **13** (10 refs + 2 agents!) | 1 |
+> | anthropics/knowledge-work-plugins | brand-voice-enforcement | **3** (2 refs) | 1 |
+> | kostja94/marketing-skills | translation | 1 (root-level) | 1 |
+> | kostja94/marketing-skills | article (`name:` article-page-generator) | 1 | 1 |
+> | kostja94/marketing-skills | landing-page (`name:` landing-page-generator) | 1 | 1 |
+> | coreyhaines31/marketingskills | schema | **3** (1 ref + evals.json) | 1 |
+> | coreyhaines31/marketingskills | copywriting | **4** (2 refs + evals.json) | 1 |
+> | coreyhaines31/marketingskills | ad-creative | **4** (2 refs + evals.json) | 1 |
+>
+> The wizard uses a mix of install methods per the upstream quirk:
+>
+> ```bash
+> # Cherry-pick (talkstream/ru-text has root SKILL.md + subdir SKILL.md):
+> git clone -q https://github.com/talkstream/ru-text.git ~/.claude/skills/ru-text.clone-tmp
+> cp ~/.claude/skills/ru-text.clone-tmp/skills/ru-text/SKILL.md \
+>    ~/.claude/skills/ru-text/SKILL.md
+> for d in references scripts rules agents; do
+>   [ -d ~/.claude/skills/ru-text.clone-tmp/skills/ru-text/$d ] &&
+>     cp -r ~/.claude/skills/ru-text.clone-tmp/skills/ru-text/$d ~/.claude/skills/ru-text/
+> done
+> rm -rf ~/.claude/skills/ru-text.clone-tmp
+>
+> # Direct install (7 others, with two name-mismatches):
+> npx -y skills add anthropics/knowledge-work-plugins --skill brand-voice-enforcement  --full-depth -g -a <agent> -y
+> npx -y skills add kostja94/marketing-skills --skill translation                       --full-depth -g -a <agent> -y
+> npx -y skills add kostja94/marketing-skills --skill article-page-generator           --full-depth -g -a <agent> -y
+> npx -y skills add kostja94/marketing-skills --skill landing-page-generator        --full-depth -g -a <agent> -y
+> npx -y skills add coreyhaines31/marketingskills --skill schema                        --full-depth -g -a <agent> -y
+> npx -y skills add coreyhaines31/marketingskills --skill copywriting                   --full-depth -g -a <agent> -y
+> npx -y skills add coreyhaines31/marketingskills --skill ad-creative                   --full-depth -g -a <agent> -y
+> ```
+>
+> Repo kept for historical reference only. Last HEAD (`1d7cfba`).
+>
+> ---
+>
+> ### Quick install (deprecated — see warning above)
+>
+> ```bash
+> npx -y skills add Neutralthiscrazy/marketing-skills -g -a <agent> -y
+> ```
 
 ## Vendored subset (8 SKILL.md files)
 
